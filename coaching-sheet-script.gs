@@ -48,11 +48,11 @@ function doPost(e) {
           ru ? "Ваш договор на коучинг с Анной Пифко" : "Your coaching agreement with Anna Pifko",
           ru
             ? "Здравствуйте, " + who + "!\n\nСпасибо, что подписали договор на коучинг (версия 1, декабрь 2026).\n\n" +
-              "Программа: " + (data.Programme || "") + "\nДата начала: " + (data["Start date"] || "") + "\nСтоимость: £50 за сессию, если не договорились иначе\n" +
+              "Программа: " + (data.Programme || "") + "\nДата начала: " + (data["Start date"] || "") + "\nСтоимость: " + (data.Fee || "") + "\n" +
               "Подписано: " + (data.Signature || "") + ", " + (data["Date signed"] || "") +
               "\n\nПолный текст договора: https://annapifko.co.uk/#agreement\n\nДо встречи,\nАнна Пифко"
             : "Dear " + who + ",\n\nThank you for signing the coaching agreement (Version 1, December 2026).\n\n" +
-              "Programme: " + (data.Programme || "") + "\nStart date: " + (data["Start date"] || "") + "\nFee: £50 per 60-minute session, unless agreed otherwise\n" +
+              "Programme: " + (data.Programme || "") + "\nStart date: " + (data["Start date"] || "") + "\nFee: " + (data.Fee || "") + "\n" +
               "Signed: " + (data.Signature || "") + ", " + (data["Date signed"] || "") +
               "\n\nThe full agreement is at https://annapifko.co.uk/#agreement\n\nI look forward to working with you,\nAnna Pifko",
           { name: "Anna Pifko", replyTo: NOTIFY });
