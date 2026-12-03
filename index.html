@@ -333,10 +333,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500
     </div>
     <div class="row">
       <label><span><span lang="en">Start date</span><span lang="ru">Дата начала</span> *</span><input id="a-start" type="date" required></label>
-      <label><span lang="en">Fee</span><span lang="ru">Стоимость</span><select id="a-fee"><option value="paid" data-en="£50 per 60-minute session" data-ru="£50 за 60-минутную сессию"></option><option value="free" data-en="Free six-session place (practice programme)" data-ru="Бесплатное место (программа из шести сессий)"></option><option value="other" data-en="Another fee we agreed" data-ru="Другая согласованная стоимость"></option></select></label>
-    </div>
-    <div class="row" id="a-otherrow" hidden>
-      <label><span><span lang="en">Agreed fee</span><span lang="ru">Согласованная стоимость</span> *</span><input id="a-other" placeholder="e.g. £35 per session"></label>
+      <label><span lang="en">Fee</span><span lang="ru">Стоимость</span><select id="a-fee"><option value="paid" data-en="£50 per 60-minute session" data-ru="£50 за 60-минутную сессию"></option><option value="free" data-en="Free six-session place (practice programme)" data-ru="Бесплатное место (программа из шести сессий)"></option></select></label>
     </div>
     <label class="check"><input type="checkbox" id="a-c1"><span><span lang="en">I have read this coaching agreement and agree to it.</span><span lang="ru">Я прочитал(а) этот договор на коучинг и согласен(на) с ним.</span> *</span></label>
     <label class="check"><input type="checkbox" id="a-c2"><span><span lang="en">I understand that coaching is not therapy, and I have told Anna about any current psychological or psychiatric treatment.</span><span lang="ru">Я понимаю, что коучинг — это не терапия, и сообщил(а) Анне о текущем психологическом или психиатрическом лечении, если оно есть.</span> *</span></label>
@@ -444,7 +441,7 @@ $$('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigat
 {const d=new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const fmt=()=>d.toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric'});
  $('#a-date').textContent=fmt();$('#a-start').min=iso;
- const feeSync=()=>{const v=$('#a-fee').value;$('#a-otherrow').hidden=v!=='other';if(v==='free')$('#a-prog').value='6'};
+ const feeSync=()=>{const v=$('#a-fee').value;if(v==='free')$('#a-prog').value='6'};
  $('#a-fee').addEventListener('change',feeSync);
  window.presetFree=()=>{$('#a-fee').value='free';feeSync()};
  $$('.lang button').forEach(b=>b.addEventListener('click',()=>{$('#a-date').textContent=fmt()}));
@@ -454,11 +451,10 @@ $$('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigat
   let err='';
   if(!name||!/^\S+@\S+\.\S+$/.test(email)||!start||!sig)err=ru?'Пожалуйста, заполните все поля со звёздочкой.':'Please fill in all the fields marked *.';
   else if(!$('#a-c1').checked||!$('#a-c2').checked||!$('#a-c3').checked)err=ru?'Пожалуйста, отметьте все три пункта.':'Please tick all three boxes.';
-  else if($('#a-fee').value==='other'&&!$('#a-other').value.trim())err=ru?'Пожалуйста, укажите согласованную стоимость.':'Please write the fee we agreed.';
   else if(norm(sig)!==norm(name))err=ru?'Подпись должна совпадать с вашим полным именем.':'Your signature should match your full name.';
   $('#a-err').textContent=err;if(err)return;
   const prog=$('#a-prog').selectedOptions[0].textContent;
-  const feeTxt={paid:'£50 per 60-minute session',free:'Free six-session place (practice programme)',other:'Agreed fee: '+$('#a-other').value.trim()}[$('#a-fee').value];
+  const feeTxt={paid:'£50 per 60-minute session',free:'Free six-session place (practice programme)'}[$('#a-fee').value];
   const rows=[['Name',name],['Email',email],['Phone',$('#a-phone').value.trim()||'-'],['Programme',prog],['Start date',start],['Fee',feeTxt],['Signed',sig],['Date signed',iso],['Agreement','Version 1, December 2026']];
   $('#agSummary').innerHTML=rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
   const body='Coaching agreement (Version 1, December 2026) signed online at annapifko.co.uk/#agreement\n\n'+rows.map(r=>r[0]+': '+r[1]).join('\n')+'\n\nTicked: read and agree; coaching is not therapy and any current treatment disclosed; consent to data use (section 9).';
