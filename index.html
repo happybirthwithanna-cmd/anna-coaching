@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Pifko Coaching</title>
+<meta name="description" content="Psychology and wellbeing coaching with Anna Pifko — online sessions in English and Russian.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, professional — a trusted practitioner, not a sales page
+   IDEA: a botanical field journal — growth, seasons, a path through leaves
+   PICTURE: a sun circle over olive branches and a winding path
+   COLOUR and TYPE: white ground, olive #55612f dominant fields, terracotta #b5603c accent; Jost
+   LAYOUT: one site, three pages on the hash (#about, #booking, #feedback), EN/RU switch */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151810);--ink:light-dark(#232619,#ecebe2);--soft:light-dark(#5d6150,#b4b6a6);--olive:light-dark(#55612f,#9aa86a);--oliveD:light-dark(#3f4a20,#262c18);--terra:light-dark(#b5603c,#e08a63);--tint:light-dark(#f2f3ea,#1e2217);--line:light-dark(#dfe1d3,#33382a);--onO:#fbfaf3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;text-wrap:balance;margin:0 0 .5em}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:64ch}a{color:var(--olive)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+html[data-lang=en] [lang=ru],html[data-lang=ru] [lang=en]{display:none!important}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:30px;border:1.5px solid var(--olive);background:var(--olive);color:var(--onO);font:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}.btn.ghost{background:none;color:var(--olive)}.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.page{display:none}.page.on{display:block;animation:rise .45s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1140px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;margin-right:auto}.brand small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav a{padding:10px 14px;border-radius:24px;text-decoration:none;color:var(--ink);font-size:16px}nav a[aria-current=page]{background:var(--tint);color:var(--olive);font-weight:500}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:24px;overflow:hidden}.lang button{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;padding:8px 12px;min-height:40px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--olive);color:var(--onO)}
+</style>
+<header><div class="bar">
+  <a class="brand" href="#about"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--tint)"/><circle cx="20" cy="15" r="7" fill="var(--terra)"/><path d="M20 35V18M20 28c-6 0-9-4-10-8 5 0 9 3 10 8zm0-4c5 0 8-3 9-7-5 0-8 3-9 7z" fill="var(--olive)" stroke="var(--olive)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>Anna Pifko<small><span lang="en">Psychology &amp; wellbeing coach</span><span lang="ru">Психологический коучинг</span></small></span></a>
+  <nav aria-label="Main">
+    <a href="#about"><span lang="en">About me</span><span lang="ru">Обо мне</span></a>
+    <a href="#booking"><span lang="en">Book a session</span><span lang="ru">Записаться</span></a>
+    <a href="#feedback"><span lang="en">Feedback</span><span lang="ru">Отзывы</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div>
+</div></header>
+
+<main>
+<!-- ============ ABOUT ============ -->
+<section class="page" id="p-about">
+<style>
+.hero{background:var(--oliveD);color:var(--onO)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#e4e6d6;font-size:18px}.hero .btn{background:var(--terra);border-color:var(--terra);color:#fff}.hero .btn.ghost{background:none;border-color:#e4e6d6;color:#fbfaf3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:15px;color:#cfd3bd;padding:0;list-style:none}.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--terra);margin-right:8px;vertical-align:2px}
+.portrait{position:relative;margin:0;padding:24px 24px 10px 36px;max-width:440px;justify-self:center;width:100%}.portrait img{position:relative;display:block;width:100%;height:auto;border-radius:220px 220px 24px 24px;box-shadow:0 18px 40px rgba(0,0,0,.28)}.ring{position:absolute;inset:0;width:100%;height:100%}
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}.me img{width:100%;height:auto;border-radius:24px;display:block}.me .creds{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.creds{list-style:none;padding:0;margin:0;display:grid;gap:12px}.creds li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 16px;background:var(--tint);border-radius:14px}.creds svg{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:18px 0 0}.chips li{padding:9px 16px;border:1.5px solid var(--line);border-radius:24px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}.steps div{padding:22px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}.steps b{display:block;color:var(--terra);font-weight:500;margin-bottom:4px}
+.tintband{background:var(--tint)}
+.scope{border-left:4px solid var(--terra);padding:6px 0 6px 20px;margin-top:8px}.scope p{color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two,.me{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px}}
+</style>
+<div class="band hero"><div class="wrap">
+  <div>
+    <h1><span lang="en">Coaching for the moments when life asks you to choose</span><span lang="ru">Коучинг для моментов, когда жизнь просит сделать выбор</span></h1>
+    <p lang="en">I help you work through what is holding you back from an important decision or change — at work, in relationships, in parenting or in yourself — so you can move forward with clarity.</p>
+    <p lang="ru">Я помогаю разобраться, что мешает принять важное решение или начать перемены — в работе, отношениях, родительстве или в себе, — чтобы вы могли двигаться дальше с ясностью.</p>
+    <div class="cta"><a class="btn" href="#booking"><span lang="en">Book a session</span><span lang="ru">Записаться на сессию</span></a><a class="btn ghost" href="#me"><span lang="en">About me</span><span lang="ru">Обо мне</span></a></div>
+    <ul class="facts"><li><span lang="en">Online, 60 minutes</span><span lang="ru">Онлайн, 60 минут</span></li><li><span lang="en">English or Russian</span><span lang="ru">На русском или английском</span></li><li><span lang="en">EMCC &amp; BPS ethics</span><span lang="ru">Этика EMCC и BPS</span></li></ul>
+  </div>
+  <figure class="portrait">
+    <svg class="ring" viewBox="0 0 400 440" aria-hidden="true"><defs><path id="lf" d="M0 0C8-10 22-12 30-8 24 0 12 6 0 0z"/></defs>
+      <circle cx="318" cy="72" r="46" fill="#b5603c"/><circle cx="318" cy="72" r="62" fill="none" stroke="#b5603c" stroke-opacity=".4" stroke-width="2"/>
+      <g fill="#9aa86a"><path d="M30 430C40 360 52 320 80 280" fill="none" stroke="#9aa86a" stroke-width="3"/><use href="#lf" transform="translate(36 392) rotate(-40)"/><use href="#lf" transform="translate(40 378) rotate(200) scale(.9)"/><use href="#lf" transform="translate(52 340) rotate(-55)"/><use href="#lf" transform="translate(58 328) rotate(190) scale(.85)"/><use href="#lf" transform="translate(72 298) rotate(-65) scale(.85)"/></g></svg>
+    <img src="images/anna.jpg" width="900" height="1079" alt="Anna Pifko, smiling, outdoors in the evening">
+  </figure>
+</div></div>
+
+<div class="band" id="me"><div class="wrap me">
+  <img src="images/graduation.jpg" width="900" height="876" alt="Anna at her psychology graduation, holding up her cap" loading="lazy">
+  <div>
+    <h2><span lang="en">Hello, I'm Anna</span><span lang="ru">Здравствуйте, я Анна</span></h2>
+    <p lang="en">I came to coaching through psychology and through many years of supporting people at turning points in their lives. For ten years I have worked alongside families as a doula, and I completed my psychology degree because I wanted to work with people in a deeper, evidence-based way.</p>
+    <p lang="ru">Я пришла в коучинг через психологию и через многолетний опыт поддержки людей в поворотные моменты жизни. Уже десять лет я работаю с семьями как доула, а психологическое образование получила, потому что хотела работать с людьми глубже и с опорой на доказательный подход.</p>
+    <p lang="en">My coaching is Gestalt-based and draws on what I studied about therapy approaches and development across the lifespan, as well as my research background. Together we notice what is happening for you right now, name what you want, and find the next real step.</p>
+    <p lang="ru">Мой подход основан на гештальте и опирается на знания о терапевтических подходах и развитии человека на протяжении жизни, а также на мой исследовательский опыт. Вместе мы замечаем, что происходит с вами сейчас, формулируем, чего вы хотите, и находим следующий реальный шаг.</p>
+  </div>
+  <ul class="creds">
+    <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--terra)"/></svg><span lang="en">BSc (Hons) Psychology with Child Development, First Class — University of East London (BPS-accredited)</span><span lang="ru">Бакалавр психологии и детского развития с отличием (First Class) — University of East London, аккредитация BPS</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--terra)"/></svg><span lang="en">EMCC Senior Practitioner coaching qualification — in training</span><span lang="ru">Квалификация коуча EMCC уровня Senior Practitioner — в процессе обучения</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--terra)"/></svg><span lang="en">Research assistant in psychology; published research</span><span lang="ru">Ассистент-исследователь в психологии; есть опубликованные работы</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--terra)"/></svg><span lang="en">Doula since 2016 and Doula UK mentor</span><span lang="ru">Доула с 2016 года, ментор Doula UK</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--terra)"/></svg><span lang="en">Member of EMCC (no. 2122247) and the British Psychological Society (no. 693851)</span><span lang="ru">Член EMCC (№ 2122247) и Британского психологического общества (№ 693851)</span></li>
+  </ul>
+</div></div>
+
+<div class="band tintband"><div class="wrap">
+  <h2><span lang="en">What we can work on</span><span lang="ru">С чем можно прийти</span></h2>
+  <p lang="en">You are welcome to bring any topic that is troubling you. People often come with:</p>
+  <p lang="ru">Можно прийти с любой темой, которая вас беспокоит. Чаще всего это:</p>
+  <ul class="chips" lang="en"><li>Big decisions</li><li>Life transitions</li><li>Burnout and low energy</li><li>Stress and worry</li><li>Self-worth</li><li>Relationships</li><li>Parenting</li><li>Putting yourself first</li><li>Feeling stuck at work</li><li>Career moves</li></ul>
+  <ul class="chips" lang="ru"><li>Важные решения</li><li>Жизненные перемены</li><li>Выгорание и нехватка сил</li><li>Стресс и тревожные мысли</li><li>Самоценность</li><li>Отношения</li><li>Родительство</li><li>Ставить себя на первое место</li><li>Застой в работе</li><li>Смена карьеры</li></ul>
+  <div class="steps">
+    <div><b><span lang="en">First</span><span lang="ru">Сначала</span></b><span lang="en">You tell me what you would like to change or achieve, in a way we can both recognise when it happens.</span><span lang="ru">Вы рассказываете, что хотите изменить или чего достичь — так, чтобы мы оба увидели, когда это получится.</span></div>
+    <div><b><span lang="en">Then</span><span lang="ru">Затем</span></b><span lang="en">We meet online for 60 minutes. A six-session programme gives the work a clear shape and boundaries.</span><span lang="ru">Мы встречаемся онлайн на 60 минут. Программа из шести сессий даёт работе понятную структуру и границы.</span></div>
+    <div><b><span lang="en">After</span><span lang="ru">После</span></b><span lang="en">You decide whether you have what you came for, or would like to continue.</span><span lang="ru">Вы решаете, получили ли то, за чем пришли, или хотите продолжить.</span></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap two">
+  <div>
+    <h2><span lang="en">What coaching is not</span><span lang="ru">Чем коучинг не является</span></h2>
+    <div class="scope">
+      <p lang="en">Coaching is not therapy or medical care. I do not diagnose, treat mental health conditions or prescribe, and I do not work with psychiatric conditions. If you need that kind of support, I will gladly help you think about where to find it — your GP is a good first step.</p>
+      <p lang="ru">Коучинг — это не терапия и не медицинская помощь. Я не ставлю диагнозы, не лечу психические расстройства, ничего не назначаю и не работаю с психиатрическими состояниями. Если вам нужна такая помощь, я помогу подумать, куда обратиться — хороший первый шаг это ваш GP.</p>
+    </div>
+  </div>
+  <div>
+    <h2><span lang="en">Confidentiality and ethics</span><span lang="ru">Конфиденциальность и этика</span></h2>
+    <p lang="en">I work to the EMCC Global Code of Ethics and the BPS Code of Ethics and Conduct. What you share stays between us, except where the law or someone's safety requires otherwise. I have regular supervision as part of my training.</p>
+    <p lang="ru">Я работаю по Глобальному этическому кодексу EMCC и этическому кодексу BPS. Всё, чем вы делитесь, остаётся между нами, кроме случаев, когда этого требует закон или чья-то безопасность. В рамках обучения я регулярно прохожу супервизию.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="page" id="p-booking">
+<style>
+.ptitle{background:var(--tint)}.ptitle p{color:var(--soft);font-size:18px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.offer{border:1.5px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}.offer.main{border-color:var(--olive);background:var(--tint)}
+.price{font-size:40px;font-weight:500;line-height:1;margin:10px 0 4px;white-space:nowrap}.price small{font-size:16px;color:var(--soft);font-weight:400}
+.offer ul{padding-left:20px;margin:14px 0 0;color:var(--soft)}
+.formwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:500;font-size:16px}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}textarea{min-height:110px;resize:vertical}
+.hint{font-weight:400;font-size:14px;color:var(--soft)}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--olive)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500;margin-bottom:6px;font-size:16px}
+.side{display:grid;gap:18px}.side .box{padding:22px;border-radius:18px;background:var(--tint)}.side h3{margin-bottom:8px}.side p,.side li{font-size:16px;color:var(--soft)}.side ul{padding-left:20px;margin:0}
+.done{display:none;padding:22px;border-radius:18px;border:1.5px solid var(--olive);background:var(--tint)}.done.on{display:block}.done pre{white-space:pre-wrap;font:15px/1.5 Jost,sans-serif;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--line);max-height:260px;overflow:auto}.done .cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.formwrap,.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band ptitle"><div class="wrap">
+  <h1><span lang="en">Book a session</span><span lang="ru">Запись на сессию</span></h1>
+  <p lang="en">All sessions are online by video call, in English or Russian, and last 60 minutes.</p>
+  <p lang="ru">Все сессии проходят онлайн по видеосвязи, на русском или английском, и длятся 60 минут.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="offers">
+    <div class="offer"><h3><span lang="en">Single session</span><span lang="ru">Разовая сессия</span></h3><div class="price">£50 <small><span lang="en">/ 60 min</span><span lang="ru">/ 60 мин</span></small></div>
+      <ul lang="en"><li>One focused conversation about a decision or question</li><li>Good for trying coaching for the first time</li></ul>
+      <ul lang="ru"><li>Одна сфокусированная встреча по конкретному вопросу или решению</li><li>Подходит, чтобы впервые попробовать коучинг</li></ul></div>
+    <div class="offer main"><h3><span lang="en">Six-session programme</span><span lang="ru">Программа из шести сессий</span></h3><div class="price">£50 <small><span lang="en">per session</span><span lang="ru">за сессию</span></small></div>
+      <ul lang="en"><li>A clear goal agreed at the start</li><li>Clear boundaries and a shape to the work</li><li>Continue afterwards if you wish</li></ul>
+      <ul lang="ru"><li>Чёткая цель, о которой договариваемся в начале</li><li>Ясные границы и структура работы</li><li>По желанию можно продолжить после</li></ul></div>
+  </div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap formwrap">
+  <div>
+    <h2><span lang="en">Request a session</span><span lang="ru">Оставить заявку</span></h2>
+    <form id="bookForm" novalidate><input name="website" id="b-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="row">
+        <label><span><span lang="en">Your name</span><span lang="ru">Ваше имя</span> *</span><input id="b-name" name="name" required autocomplete="name"></label>
+        <label><span><span lang="en">Email</span><span lang="ru">Эл. почта</span> *</span><input id="b-email" name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label><span lang="en">Session</span><span lang="ru">Формат</span><select id="b-type"><option value="single" data-en="Single session" data-ru="Разовая сессия"></option><option value="six" data-en="Six-session programme" data-ru="Программа из шести сессий"></option><option value="unsure" data-en="Not sure yet" data-ru="Пока не знаю"></option></select></label>
+        <label><span lang="en">Language</span><span lang="ru">Язык</span><select id="b-lang"><option data-en="English" data-ru="Английский"></option><option data-en="Russian" data-ru="Русский"></option></select></label>
+      </div>
+      <label><span><span lang="en">What would you like to work on?</span><span lang="ru">С каким запросом вы хотели бы прийти?</span> *</span>
+        <span class="hint"><span lang="en">What would you like to be different after our work together? A few sentences is enough.</span><span lang="ru">Что должно измениться после нашей работы? Достаточно нескольких предложений.</span></span>
+        <textarea id="b-goal" required></textarea></label>
+      <label><span lang="en">Days and times that suit you</span><span lang="ru">Удобные дни и время</span><input id="b-times" placeholder=""></label>
+      <label class="check"><input type="checkbox" id="b-ok" required><span><span lang="en">I understand coaching is not therapy, and I agree that my details are used only to arrange sessions.</span><span lang="ru">Я понимаю, что коучинг — это не терапия, и согласен(на), что мои данные используются только для организации сессий.</span> *</span></label>
+      <p class="hint" id="b-err" role="alert"></p>
+      <div><button class="btn" type="submit"><span lang="en">Send request</span><span lang="ru">Отправить заявку</span></button></div>
+    </form>
+    <div class="done" id="bookSent" aria-live="polite"><h3><span lang="en">Thank you — your request has been sent</span><span lang="ru">Спасибо — ваша заявка отправлена</span></h3><p class="hint" style="margin:0"><span lang="en">I will reply by email to agree a time for your session.</span><span lang="ru">Я отвечу вам по почте, чтобы договориться о времени сессии.</span></p></div>
+    <div class="done" id="bookDone" aria-live="polite">
+      <h3><span lang="en">Almost there — please send this to me</span><span lang="ru">Почти готово — отправьте это мне</span></h3>
+      <p class="hint"><span lang="en">Your request is ready. Send it by email to</span><span lang="ru">Ваша заявка готова. Отправьте её на почту</span> <b class="mailtxt"></b>.</p>
+      <pre id="bookText"></pre>
+      <div class="cta"><a class="btn mailbtn" id="bookMail" href="#"><span lang="en">Open in my email</span><span lang="ru">Открыть в почте</span></a><button class="btn ghost copybtn" data-src="bookText" type="button"><span lang="en">Copy text</span><span lang="ru">Скопировать</span></button></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="box calbox" hidden><h3><span lang="en">Prefer to pick a time yourself?</span><span lang="ru">Хотите сами выбрать время?</span></h3><a class="btn" id="calLink" href="#"><span lang="en">Open my calendar</span><span lang="ru">Открыть календарь</span></a></div>
+    <div class="box"><h3><span lang="en">Payment</span><span lang="ru">Оплата</span></h3>
+      <p lang="en">I send you an invoice with a secure payment link (card, Apple Pay, Google Pay or bank transfer). I never ask for card details by phone, email or message.</p>
+      <p lang="ru">Я присылаю счёт с защищённой ссылкой на оплату (карта, Apple Pay, Google Pay или банковский перевод). Я никогда не прошу данные карты по телефону, почте или в сообщениях.</p></div>
+    <div class="box"><h3><span lang="en">Changes and cancellations</span><span lang="ru">Перенос и отмена</span></h3>
+      <ul lang="en"><li>Payment is due 24 hours before the session.</li><li>Cancelling or rescheduling more than 24 hours before is free.</li><li>If you cancel less than 24 hours before, the full fee is still payable.</li><li>If I cancel, you get a full refund.</li></ul>
+      <ul lang="ru"><li>Оплата — за 24 часа до сессии.</li><li>Отменить или перенести встречу более чем за 24 часа — бесплатно.</li><li>При отмене менее чем за 24 часа сессия оплачивается полностью.</li><li>Если отменяю я, возвращается 100%.</li></ul></div>
+  </aside>
+</div></div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="page" id="p-feedback">
+<style>
+.empty{display:grid;grid-template-columns:90px minmax(0,1fr);gap:22px;align-items:center;padding:26px;border:1.5px dashed var(--line);border-radius:20px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}.stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{cursor:pointer;display:block;font-size:0}.stars svg{width:38px;height:38px;fill:var(--line);transition:fill .15s}
+.stars input:checked~label svg,.stars label:hover svg,.stars label:hover~label svg{fill:var(--terra)}.stars input:focus-visible+label{outline:3px solid var(--terra);border-radius:6px}
+.radios{display:grid;gap:8px}
+</style>
+<div class="band ptitle"><div class="wrap">
+  <h1><span lang="en">Feedback</span><span lang="ru">Отзывы</span></h1>
+  <p lang="en">Your feedback helps me grow as a coach. With your permission, I may share it here — anonymously unless you say otherwise, in line with the EMCC Code of Ethics.</p>
+  <p lang="ru">Ваш отзыв помогает мне расти как коучу. С вашего разрешения я могу опубликовать его здесь — анонимно, если вы не укажете иначе, в соответствии с этическим кодексом EMCC.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <h2><span lang="en">What clients say</span><span lang="ru">Что говорят клиенты</span></h2>
+  <div id="reviews"></div>
+</div></div>
+<div class="band tintband"><div class="wrap formwrap">
+  <div>
+    <h2><span lang="en">Leave feedback</span><span lang="ru">Оставить отзыв</span></h2>
+    <form id="fbForm" novalidate><input name="website" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <label><span lang="en">Name or initials (optional)</span><span lang="ru">Имя или инициалы (необязательно)</span><input id="f-name"></label>
+      <fieldset><legend><span lang="en">How was your experience?</span><span lang="ru">Как вам наша работа?</span></legend>
+        <div class="stars" id="stars"></div></fieldset>
+      <label><span lang="en">How many sessions did you have?</span><span lang="ru">Сколько у вас было сессий?</span><select id="f-n"><option>1</option><option>2–5</option><option data-en="6 (full programme)" data-ru="6 (вся программа)"></option><option data-en="More than 6" data-ru="Больше 6"></option></select></label>
+      <label><span><span lang="en">What changed for you?</span><span lang="ru">Что изменилось для вас?</span> *</span><textarea id="f-good" required></textarea></label>
+      <label><span lang="en">What could I do better?</span><span lang="ru">Что я могу делать лучше?</span><textarea id="f-better"></textarea></label>
+      <fieldset class="radios"><legend><span lang="en">May I share your feedback?</span><span lang="ru">Можно ли опубликовать ваш отзыв?</span></legend>
+        <label class="check"><input type="radio" name="share" value="anon" checked><span lang="en">Yes, anonymously</span><span lang="ru">Да, анонимно</span></label>
+        <label class="check"><input type="radio" name="share" value="name"><span lang="en">Yes, with my first name or initials</span><span lang="ru">Да, с именем или инициалами</span></label>
+        <label class="check"><input type="radio" name="share" value="private"><span lang="en">No, it is just for you</span><span lang="ru">Нет, только для вас</span></label>
+      </fieldset>
+      <p class="hint" id="f-err" role="alert"></p>
+      <div><button class="btn" type="submit"><span lang="en">Send feedback</span><span lang="ru">Отправить отзыв</span></button></div>
+    </form>
+    <div class="done" id="fbSent" aria-live="polite"><h3><span lang="en">Thank you — your feedback has been sent</span><span lang="ru">Спасибо — ваш отзыв отправлен</span></h3><p class="hint" style="margin:0"><span lang="en">I read every message and I'm grateful you took the time.</span><span lang="ru">Я читаю каждое сообщение и благодарна, что вы нашли время.</span></p></div>
+    <div class="done" id="fbDone" aria-live="polite">
+      <h3><span lang="en">Thank you — please send this to me</span><span lang="ru">Спасибо — отправьте это мне</span></h3>
+      <p class="hint"><span lang="en">Send it by email to</span><span lang="ru">Отправьте на почту</span> <b class="mailtxt"></b>.</p>
+      <pre id="fbText"></pre>
+      <div class="cta"><a class="btn mailbtn" id="fbMail" href="#"><span lang="en">Open in my email</span><span lang="ru">Открыть в почте</span></a><button class="btn ghost copybtn" data-src="fbText" type="button"><span lang="en">Copy text</span><span lang="ru">Скопировать</span></button></div>
+    </div>
+  </div>
+  <aside class="side"><div class="box" style="background:var(--bg)"><h3><span lang="en">Thank you</span><span lang="ru">Спасибо</span></h3>
+    <p lang="en">Honest feedback — including what didn't work — is part of my supervision and training, and helps the next person I work with.</p>
+    <p lang="ru">Честная обратная связь — в том числе о том, что не сработало, — часть моей супервизии и обучения и помогает следующему клиенту.</p></div></aside>
+</div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--oliveD);color:#d9dcc9;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between}footer a{color:#fbfaf3}footer p{margin:0}
+</style>
+<footer class="band" style="padding-block:34px"><div class="wrap">
+  <p>© <span id="yr"></span> Anna Pifko · <span lang="en">Psychology &amp; wellbeing coach</span><span lang="ru">Психологический коучинг</span></p>
+  <p>Instagram <a href="https://www.instagram.com/anna_psy_and_coach/">@anna_psy_and_coach</a> · <span class="mailtxt"></span></p>
+  <p><span lang="en">Also a doula:</span><span lang="ru">Также я доула:</span> <a href="https://happybirth-doula.co.uk">happybirth-doula.co.uk</a></p>
+</div></footer>
+
+<script>
+{
+/* ===== SETTINGS: change these ===== */
+const SITE={
+  email:"work.anna.pifko@gmail.com",      // shown on the site, and used if the Sheet can't be reached
+  sheetUrl:"",                            // Google Apps Script Web app URL: forms then save straight into your Sheet
+  calendly:"",                            // paste a Calendly link to show a "pick a time" button
+  reviews:[                               // add real, approved feedback here, e.g. {text:"…", who:"M., London", lang:"en"}
+  ]
+};
+/* ================================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang="en";
+function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  $$('option[data-en]').forEach(o=>o.textContent=o.dataset[l]);
+  $('#b-times').placeholder=l==='ru'?'например, будни после 18:00':'e.g. weekday evenings after 6pm';
+  renderStars();renderReviews();try{localStorage.setItem('lang',l)}catch(e){}}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+const pages=['about','booking','feedback'];
+function route(){let h=location.hash.slice(1);let target=null;
+  if(!pages.includes(h)){const el=h&&document.getElementById(h);const pg=el&&el.closest('.page');h=pg?pg.id.slice(2):'about';target=el}
+  pages.forEach(p=>$('#p-'+p).classList.toggle('on',p===h));
+  $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(target)target.scrollIntoView();else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+$$('.mailtxt').forEach(e=>e.textContent=SITE.email);
+$('#yr').textContent=new Date().getFullYear();
+if(SITE.calendly){$('.calbox').hidden=false;$('#calLink').href=SITE.calendly}
+
+function renderStars(){const box=$('#stars');const cur=(box.querySelector('input:checked')||{}).value;
+  box.innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="stars" id="s${n}" value="${n}" ${cur==n?'checked':''}><label for="s${n}" title="${n}">${n}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></label>`).join('')}
+function renderReviews(){const r=SITE.reviews.filter(x=>!x.lang||x.lang===lang);const box=$('#reviews');
+  if(!SITE.reviews.length){box.innerHTML=`<div class="empty"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="44" fill="var(--tint)"/><path d="M45 70V38M45 56c-10 0-15-6-16-13 8 0 15 5 16 13zm0-8c9 0 14-6 15-12-8 0-14 5-15 12z" fill="var(--olive)"/><circle cx="45" cy="30" r="7" fill="var(--terra)"/></svg><p style="margin:0">${lang==='ru'?'Первые отзывы скоро появятся здесь. Если вы уже работали со мной, буду благодарна за ваш отзыв ниже.':'The first reviews will appear here soon. If you have already worked with me, I would be grateful for your feedback below.'}</p></div>`;return}
+  const list=r.length?r:SITE.reviews;
+  box.innerHTML='<div class="steps">'+list.map(x=>`<div><p style="margin:0 0 10px">“${esc(x.text)}”</p><b>${esc(x.who||(lang==='ru'?'Анонимно':'Anonymous'))}</b></div>`).join('')+'</div>'}
+
+function show(formSel,panel){$(formSel).hidden=true;$(panel).classList.add('on');$(panel).scrollIntoView({block:'center'})}
+async function finish(formSel,doneSel,textSel,mailSel,subject,body,data){
+  const btn=$(formSel+' button[type=submit]');
+  if(SITE.sheetUrl){btn.disabled=true;btn.style.opacity=.6;
+    try{const r=await fetch(SITE.sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      if(r.ok){show(formSel,doneSel.replace('Done','Sent'));return}}catch(e){}
+    btn.disabled=false;btn.style.opacity=''}
+  $(textSel).textContent=body;
+  $(mailSel).href='mailto:'+SITE.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  show(formSel,doneSel)}
+
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const ru=lang==='ru';
+  const name=$('#b-name').value.trim(),email=$('#b-email').value.trim(),goal=$('#b-goal').value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)||!goal||!$('#b-ok').checked){$('#b-err').textContent=ru?'Пожалуйста, заполните поля со звёздочкой и отметьте согласие.':'Please fill in the fields marked * and tick the agreement.';return}
+  $('#b-err').textContent='';
+  const sel=s=>$(s).selectedOptions[0].textContent;
+  const body=`Name: ${name}\nEmail: ${email}\nSession: ${sel('#b-type')}\nLanguage: ${sel('#b-lang')}\nPreferred times: ${$('#b-times').value.trim()||'-'}\n\nWhat I would like to work on:\n${goal}`;
+  finish('#bookForm','#bookDone','#bookText','#bookMail','Coaching session request — '+name,body,
+    {Form:'Booking',website:$('#b-hp').value,Name:name,Email:email,Session:sel('#b-type'),Language:sel('#b-lang'),'Preferred times':$('#b-times').value.trim(),'What they want to work on':goal,'Agreed to terms':'Yes','Site language':lang})});
+
+$('#fbForm').addEventListener('submit',e=>{e.preventDefault();const ru=lang==='ru';const good=$('#f-good').value.trim();
+  if(!good){$('#f-err').textContent=ru?'Пожалуйста, напишите, что изменилось для вас.':'Please write a few words about what changed for you.';return}
+  $('#f-err').textContent='';
+  const st=(document.querySelector('input[name=stars]:checked')||{}).value||'-';
+  const share=document.querySelector('input[name=share]:checked').nextElementSibling;
+  const shareTxt=[...share.parentElement.querySelectorAll('span[lang]')].find(s=>s.lang===lang).textContent;
+  const body=`Name: ${$('#f-name').value.trim()||'-'}\nRating: ${st}/5\nSessions: ${$('#f-n').selectedOptions[0].textContent}\n\nWhat changed for me:\n${good}\n\nWhat could be better:\n${$('#f-better').value.trim()||'-'}\n\nSharing: ${shareTxt}`;
+  finish('#fbForm','#fbDone','#fbText','#fbMail','Coaching feedback',body,
+    {Form:'Feedback',website:$('#f-hp').value,Name:$('#f-name').value.trim(),Rating:st,Sessions:$('#f-n').selectedOptions[0].textContent,'What changed':good,'What could be better':$('#f-better').value.trim(),'Permission to share':shareTxt,'Site language':lang})});
+
+$$('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#'+b.dataset.src).textContent);b.querySelectorAll('span').forEach(s=>s.textContent=s.lang==='ru'?'Скопировано':'Copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.src));getSelection().removeAllRanges();getSelection().addRange(r)}}));
+
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved==='ru'?'ru':'en');route();
+}
+</script>
+</body>
+</html>
