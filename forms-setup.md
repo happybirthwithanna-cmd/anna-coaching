@@ -25,7 +25,7 @@ You do this once. It takes about ten minutes.
 4. In the menu at the top, choose **setupSheet** and press **Run**. Google asks for
    permission: choose your account, then **Advanced → Go to (unsafe) → Allow**. This
    warning appears for every home-made script. It's your own code running in your own
-   account. The Sheet now has two tabs, **Bookings** and **Feedback**.
+   account. The Sheet now has three tabs: **Bookings**, **Feedback** and **Agreements**.
 
 ## 3. Publish it
 
@@ -41,8 +41,8 @@ You do this once. It takes about ten minutes.
 
 ## 4. Test
 
-Fill in both forms on the website with made-up details. Within a few seconds a row should
-appear in each tab and two emails should arrive. Delete the test rows afterwards.
+Fill in the booking, feedback and agreement forms on the website with made-up details. Within a few seconds a row should
+appear in each tab, and you should get an email for each (the agreement also sends a confirmation to the email you typed). Delete the test rows afterwards.
 
 ## Keeping it safe
 
