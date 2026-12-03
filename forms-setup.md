@@ -25,7 +25,7 @@ You do this once. It takes about ten minutes.
 4. In the menu at the top, choose **setupSheet** and press **Run**. Google asks for
    permission: choose your account, then **Advanced → Go to (unsafe) → Allow**. This
    warning appears for every home-made script. It's your own code running in your own
-   account. The Sheet now has three tabs: **Bookings**, **Feedback** and **Agreements**.
+   account. The Sheet now has four tabs: **Dashboard**, **Bookings**, **Feedback** and **Agreements**.
 
 ## 3. Publish it
 
@@ -38,6 +38,21 @@ You do this once. It takes about ten minutes.
 4. Press **Deploy**.
 5. Copy the **Web app URL** (it starts `https://script.google.com/macros/s/`) and send it
    to Claude. Claude puts it into the website as `sheetUrl`.
+
+## The Dashboard tab
+
+The **Dashboard** tab rebuilds itself every time new feedback arrives. It shows:
+- key figures: number of responses, average rating, how close clients felt to their goal before
+  coaching and now, average progress, and the share who would recommend you
+- charts: ratings, closeness to goal before and now, would recommend
+- **themes**: what coaching helped with. A theme counts when the client ticked it, or when their
+  comments use words that belong to it (for example "burnout", "job" or "decision", in English or
+  Russian). Each theme shows how many clients mentioned it, and an example from their comments.
+- ideas for improving, taken from "What could I do better?"
+
+Feedback from anyone whose name starts with **TEST** is left out, so you can test the form freely.
+If you change something by hand, use the **Coaching → Refresh dashboard** menu (it appears at the
+top of the Sheet after you reload it).
 
 ## 4. Test
 
