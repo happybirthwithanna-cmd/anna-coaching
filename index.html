@@ -280,8 +280,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500
 <ul lang="ru"><li>Сессия длится 60 минут и проходит онлайн по видеосвязи, на русском или английском.</li><li>Количество сессий и дату начала мы фиксируем ниже, а дату каждой сессии согласуем вместе.</li><li>Пожалуйста, подключайтесь из тихого, уединённого места со стабильной связью.</li><li>Если вы опаздываете, сессия всё равно заканчивается в согласованное время.</li><li>Сессии не записываются, если мы обе стороны заранее не договорились об этом письменно.</li></ul>
 
 <h3><span lang="en">4. Fees and payment</span><span lang="ru">4. Стоимость и оплата</span></h3>
-<ul lang="en"><li>The fee is £50 per 60-minute session.</li><li>I send an invoice with a secure payment link. Payment is due 24 hours before each session.</li><li>I will never ask for your card details by phone, email or message.</li></ul>
-<ul lang="ru"><li>Стоимость — £50 за 60-минутную сессию.</li><li>Я присылаю счёт с защищённой ссылкой на оплату. Оплата — за 24 часа до каждой сессии.</li><li>Я никогда не прошу данные карты по телефону, почте или в сообщениях.</li></ul>
+<ul lang="en"><li>The fee is £50 per 60-minute session, unless we have agreed otherwise in writing.</li><li>I send an invoice with a secure payment link. Payment is due 24 hours before each session.</li><li>I will never ask for your card details by phone, email or message.</li></ul>
+<ul lang="ru"><li>Стоимость — £50 за 60-минутную сессию, если мы письменно не договорились иначе.</li><li>Я присылаю счёт с защищённой ссылкой на оплату. Оплата — за 24 часа до каждой сессии.</li><li>Я никогда не прошу данные карты по телефону, почте или в сообщениях.</li></ul>
 
 <h3><span lang="en">5. Rescheduling and cancellations</span><span lang="ru">5. Перенос и отмена</span></h3>
 <ul lang="en"><li>You can reschedule or cancel free of charge with more than 24 hours' notice.</li><li>If you cancel with less than 24 hours' notice, or do not attend, the full fee is payable.</li><li>If I need to cancel, you choose between a new date and a full refund.</li></ul>
@@ -333,7 +333,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500
     </div>
     <div class="row">
       <label><span><span lang="en">Start date</span><span lang="ru">Дата начала</span> *</span><input id="a-start" type="date" required></label>
-      <label><span lang="en">Fee</span><span lang="ru">Стоимость</span><input value="£50 per 60-minute session" id="a-fee" readonly></label>
+      <label><span lang="en">Fee</span><span lang="ru">Стоимость</span><input value="£50 per 60-minute session, unless agreed otherwise" id="a-fee" readonly></label>
     </div>
     <label class="check"><input type="checkbox" id="a-c1"><span><span lang="en">I have read this coaching agreement and agree to it.</span><span lang="ru">Я прочитал(а) этот договор на коучинг и согласен(на) с ним.</span> *</span></label>
     <label class="check"><input type="checkbox" id="a-c2"><span><span lang="en">I understand that coaching is not therapy, and I have told Anna about any current psychological or psychiatric treatment.</span><span lang="ru">Я понимаю, что коучинг — это не терапия, и сообщил(а) Анне о текущем психологическом или психиатрическом лечении, если оно есть.</span> *</span></label>
@@ -382,7 +382,7 @@ function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.docu
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   $$('option[data-en]').forEach(o=>o.textContent=o.dataset[l]);
   $('#b-times').placeholder=l==='ru'?'например, будни после 18:00':'e.g. weekday evenings after 6pm';
-  const fee=$('#a-fee');if(fee)fee.value=l==='ru'?'£50 за 60-минутную сессию':'£50 per 60-minute session';
+  const fee=$('#a-fee');if(fee)fee.value=l==='ru'?'£50 за сессию, если не договорились иначе':'£50 per 60-minute session, unless agreed otherwise';
   renderStars();renderReviews();try{localStorage.setItem('lang',l)}catch(e){}}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
@@ -441,7 +441,7 @@ $$('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigat
 {const d=new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const fmt=()=>d.toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric'});
  $('#a-date').textContent=fmt();$('#a-start').min=iso;
- $$('.lang button').forEach(b=>b.addEventListener('click',()=>{$('#a-date').textContent=fmt();$('#a-fee').value=lang==='ru'?'£50 за 60-минутную сессию':'£50 per 60-minute session'}));
+ $$('.lang button').forEach(b=>b.addEventListener('click',()=>{$('#a-date').textContent=fmt();$('#a-fee').value=lang==='ru'?'£50 за сессию, если не договорились иначе':'£50 per 60-minute session, unless agreed otherwise'}));
  $('#agForm').addEventListener('submit',e=>{e.preventDefault();const ru=lang==='ru';
   const name=$('#a-name').value.trim(),email=$('#a-email').value.trim(),start=$('#a-start').value,sig=$('#a-sig').value.trim();
   const norm=x=>x.toLowerCase().replace(/\s+/g,' ');
@@ -451,11 +451,11 @@ $$('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigat
   else if(norm(sig)!==norm(name))err=ru?'Подпись должна совпадать с вашим полным именем.':'Your signature should match your full name.';
   $('#a-err').textContent=err;if(err)return;
   const prog=$('#a-prog').selectedOptions[0].textContent;
-  const rows=[['Name',name],['Email',email],['Phone',$('#a-phone').value.trim()||'-'],['Programme',prog],['Start date',start],['Fee','£50 per 60-minute session'],['Signed',sig],['Date signed',iso],['Agreement','Version 1, December 2026']];
+  const rows=[['Name',name],['Email',email],['Phone',$('#a-phone').value.trim()||'-'],['Programme',prog],['Start date',start],['Fee','£50 per 60-minute session, unless agreed otherwise'],['Signed',sig],['Date signed',iso],['Agreement','Version 1, December 2026']];
   $('#agSummary').innerHTML=rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
   const body='Coaching agreement (Version 1, December 2026) signed online at annapifko.co.uk/#agreement\n\n'+rows.map(r=>r[0]+': '+r[1]).join('\n')+'\n\nTicked: read and agree; coaching is not therapy and any current treatment disclosed; consent to data use (section 9).';
   finish('#agForm','#agDone','#agText','#agMail','Signed coaching agreement — '+name,body,
-   {Form:'Agreement',website:$('#a-hp').value,Name:name,Email:email,Phone:$('#a-phone').value.trim(),Programme:prog,'Start date':start,Fee:'£50 per 60-minute session','Signature':sig,'Date signed':iso,'Agreement version':'Version 1, December 2026','Agreed: terms':'Yes','Agreed: not therapy, treatment disclosed':'Yes','Agreed: data use':'Yes','Site language':lang});
+   {Form:'Agreement',website:$('#a-hp').value,Name:name,Email:email,Phone:$('#a-phone').value.trim(),Programme:prog,'Start date':start,Fee:'£50 per 60-minute session, unless agreed otherwise','Signature':sig,'Date signed':iso,'Agreement version':'Version 1, December 2026','Agreed: terms':'Yes','Agreed: not therapy, treatment disclosed':'Yes','Agreed: data use':'Yes','Site language':lang});
  });}
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 setLang(saved==='ru'?'ru':'en');route();
